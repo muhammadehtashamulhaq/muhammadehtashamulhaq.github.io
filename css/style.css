@@ -83,6 +83,10 @@ main, .footer { position: relative; z-index: 2; }
   padding: 16px 6vw; backdrop-filter: blur(16px); background: var(--nav); border-bottom: 1px solid var(--border);
   transition: transform .4s var(--ease); }
 .nav.hidden { transform: translateY(-100%); }
+.nav { opacity: 0; }
+.nav.nav-in { animation: navIn .9s var(--ease) forwards; }
+.no-gsap .nav { opacity: 1; }
+@keyframes navIn { from { opacity: 0; translate: 0 -40px; } to { opacity: 1; translate: 0 0; } }
 .logo { font-weight: 900; font-size: 1.3rem; letter-spacing: -.02em; }
 .logo span { color: var(--green); }
 .links { display: flex; gap: 30px; }
@@ -265,6 +269,7 @@ main, .footer { position: relative; z-index: 2; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .nav { opacity: 1; }
 }
 
 /* ============ Responsive ============ */

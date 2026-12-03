@@ -25,13 +25,13 @@
   document.body.classList.add("loading");
   const intro = () => {
     loader.classList.add("done");
+    document.getElementById("nav").classList.add("nav-in");
     document.body.classList.remove("loading");
     if (!hasGSAP || reduceMotion) return;
     const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-    tl.from(".hero-title .word", { yPercent: 115, rotateX: -60, duration: 1.3, stagger: .12 })
-      .from(".hero-in", { y: 30, opacity: 0, duration: 1, stagger: .1 }, "-=0.9")
-      .from(".float-card", { scale: 0, opacity: 0, duration: 1, stagger: .15, ease: "back.out(1.8)" }, "-=0.8")
-      .from(".nav", { y: -80, opacity: 0, duration: 1 }, 0.2);
+    tl.from(".hero-title .word", { yPercent: 115, rotateX: -60, duration: 1.3, stagger: .12, clearProps: "transform" })
+      .from(".hero-in", { y: 30, opacity: 0, duration: 1, stagger: .1, clearProps: "transform,opacity" }, "-=0.9")
+      .from(".float-card", { scale: 0, opacity: 0, duration: 1, stagger: .15, ease: "back.out(1.8)", clearProps: "transform,opacity" }, "-=0.8");
   };
   let introDone = false;
   const runIntro = () => { if (!introDone) { introDone = true; intro(); } };
@@ -61,7 +61,7 @@
     gsap.utils.toArray(".reveal").forEach(el => {
       gsap.from(el, {
         y: 70, opacity: 0, rotateX: -18, transformPerspective: 900, transformOrigin: "50% 100%",
-        duration: 1.1, ease: "power3.out",
+        duration: 1.1, ease: "power3.out", clearProps: "transform,opacity",
         scrollTrigger: { trigger: el, start: "top 88%", once: true }
       });
     });
@@ -142,7 +142,7 @@
     cards.forEach(p => p.classList.toggle("hide", f !== "all" && !p.dataset.cat.split(" ").includes(f)));
     if (hasGSAP && !reduceMotion) {
       gsap.fromTo(cards.filter(p => !p.classList.contains("hide")),
-        { opacity: 0, y: 30, rotateY: -25 }, { opacity: 1, y: 0, rotateY: 0, duration: .7, stagger: .07, ease: "power3.out" });
+        { opacity: 0, y: 30, rotateY: -25 }, { opacity: 1, y: 0, rotateY: 0, duration: .7, stagger: .07, ease: "power3.out", clearProps: "transform,opacity" });
     }
     if (hasGSAP) ScrollTrigger.refresh();
   }));
