@@ -266,8 +266,9 @@ function init() {
 
     // Scroll: the hero object drifts, shrinks and spins as you scroll down
     const sp = Math.min(scrollP * 4, 1); // 0 → 1 over the first quarter of the page
-    hero.position.x = baseX * (1 - sp) + (isMobile ? 0 : -3.2) * sp;
-    hero.position.y = baseY * (1 - sp) + (isMobile ? -2 : -1.2) * sp;
+    hero.position.x = baseX * (1 - sp) + (isMobile ? 1.8 : 5.2) * sp;
+    hero.position.y = baseY * (1 - sp) + (isMobile ? 3.5 : 0.5) * sp;
+    hero.position.z = -5 * sp;
     hero.rotation.z = sp * 0.6;
     hero.scale.setScalar(baseScale * (1 - sp * 0.35));
 
