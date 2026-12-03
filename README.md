@@ -24,6 +24,7 @@
 - **Magnetic buttons**, custom cursor and a 3D cube preloader
 
 ### Content & UX
+- Downloadable CV (`assets/Ehtasham-ul-Haq-CV.pdf`)
 - Experience timeline, skills, filterable Google Play app showcase (AI · Media · Utility)
 - Dark / light mode remembered per browser
 - Contact form that opens the visitor's email app
@@ -38,6 +39,7 @@
 ├── css/style.css     # theme, glassmorphism, layout, responsive rules
 ├── js/main.js        # GSAP animations, tilt, cursor, filters, theme, form
 ├── js/scene.js       # Three.js 3D scene (ES module)
+├── assets/           # CV (PDF)
 └── .vscode/          # recommended VS Code extensions and settings
 ```
 
