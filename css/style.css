@@ -281,7 +281,9 @@ main, .footer { position: relative; z-index: 2; }
   .links.open { transform: none; opacity: 1; pointer-events: auto; }
   .links a { padding: 10px; }
   .hero { grid-template-columns: 1fr; padding-top: 110px; }
-  .hero-space { height: 300px; order: -1; }
+  .hero-space { height: 250px; order: -1; }
+  .hero-text { position: relative; z-index: 1; }
+  .lead, .typed-wrap { text-shadow: 0 2px 12px var(--bg); }
   .about-grid { grid-template-columns: 1fr; }
   .photo-3d { max-width: 360px; margin: 0 auto; }
   .photo-badge { left: 10px; }

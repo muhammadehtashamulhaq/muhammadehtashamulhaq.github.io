@@ -42,7 +42,8 @@ function init() {
   const hero = new THREE.Group();
   scene.add(hero);
   const baseX = isMobile ? 0 : 2.6;
-  const baseY = isMobile ? 1.9 : 0;
+  const baseY = isMobile ? 2.6 : 0;
+  const baseScale = isMobile ? 0.55 : 1;
   hero.position.set(baseX, baseY, 0);
 
   /* ---------- AI core: noise-displaced blob with custom shader ---------- */
@@ -268,13 +269,12 @@ function init() {
     hero.position.x = baseX * (1 - sp) + (isMobile ? 0 : -3.2) * sp;
     hero.position.y = baseY * (1 - sp) + (isMobile ? -2 : -1.2) * sp;
     hero.rotation.z = sp * 0.6;
-    const s = 1 - sp * 0.35;
-    hero.scale.setScalar(s);
+    hero.scale.setScalar(baseScale * (1 - sp * 0.35));
 
     // Camera parallax + scroll dolly
     camera.position.x += (mouse.x * 0.8 - camera.position.x) * 0.05;
     camera.position.y += (mouse.y * 0.6 - scrollP * 2 - camera.position.y) * 0.05;
-    camera.position.z = 9 + scrollP * 3;
+    camera.position.z = (isMobile ? 10.5 : 9) + scrollP * 3;
     camera.lookAt(0, -scrollP * 2, 0);
 
     renderer.render(scene, camera);
