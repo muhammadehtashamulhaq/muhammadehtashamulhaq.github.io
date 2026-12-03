@@ -1,0 +1,11 @@
+{
+  "name": "muhammadehtashamulhaq.github.io",
+  "version": "2.0.0",
+  "description": "3D portfolio of M Ehtasham ul Haq - Android & Web Developer (Three.js + GSAP)",
+  "private": true,
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "author": "M Ehtasham ul Haq <eulhaq621@gmail.com>",
+  "license": "MIT"
+}
